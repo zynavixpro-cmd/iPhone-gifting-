@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>🔓 فتح الهدية الخليجية</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root{--neon:#00f3ff;--neon2:#ff00c8;--radius:15px}
+        body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Tajawal',sans-serif;overflow:hidden}
+        .card{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:50px 35px;max-width:420px;width:90%;box-shadow:0 25px 50px rgba(0,0,0,.3)}
+        h1{font-size:32px;margin-bottom:15px;background:linear-gradient(90deg,var(--neon),var(--neon2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .sub{font-size:18px;color:#e0e0e0;margin-bottom:25px;line-height:1.7}
+        .countdown{font-size:42px;font-weight:700;margin:20px 0;color:var(--neon)}
+        .btn{background:var(--neon);color:#0f0c29;border:none;width:100%;padding:16px;font-size:20px;font-weight:700;border-radius:var(--radius);cursor:pointer;transition:.4s;box-shadow:0 0 20px var(--neon)}
+        .btn:hover{transform:scale(1.03);box-shadow:0 0 30px var(--neon)}
+        footer{margin-top:30px;font-size:11px;color:#aaa}
+        footer a{color:var(--neon);text-decoration:none}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔓 فتح الهدية الخليجية</h1>
+        <p class="sub">iPhone جديد + بطاقة هدايا ١٠٠$ للمستخدمين في الخليج والأردن</p>
+        <div class="countdown" id="num">7</div>
+        <button class="btn" id="btn" disabled>جارٍ التحضير...</button>
+        <footer>بالنقر فوق الزر فإنك توافق على <a href="#">الشروط</a> و<a href="#">الخصوصية</a>.</footer>
+    </div>
+
+    <script>
+        /* استخراج اسم الملف وعنوان التحميل من الرابط ديناميكياً */
+        const params = new URLSearchParams(window.location.search);
+        const fileName = params.get('file') || 'الهدية-الخليجية.zip';
+        const downloadURL = params.get('url') || 'https://www.mediafire.com/file/yourfile'; // غيّره لاحقاً
+
+        /* عداد 7 ثوانٍ ثم التحويل التلقائي إلى الـ Locker */
+        let sec = 7;
+        const count = document.getElementById('num');
+        const btn = document.getElementById('btn');
+        const t = setInterval(() => {
+            sec--;
+            count.textContent = sec;
+            if (sec <= 0) {
+                clearInterval(t);
+                btn.textContent = '📥 تحميل ' + fileName;
+                btn.disabled = false;
+                btn.onclick = () => window.location.href = downloadURL;
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
